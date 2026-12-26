@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LumaPlay</title>
+<style>
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #222222;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 56px;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 10px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #1E90FF;
+    font-weight: 700;
+  }
+
+  .lang-switch button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 5px 12px;
+    margin-left: 6px;
+    border: 1px solid #1E90FF;
+    background: #ffffff;
+    color: #1E90FF;
+    cursor: pointer;
+  }
+
+  .lang-switch button.active {
+    background: #1E90FF;
+    color: #ffffff;
+  }
+
+  .desc {
+    margin: 14px 0 18px;
+    color: #555555;
+  }
+
+  h2 {
+    margin: 28px 0 10px;
+    padding-bottom: 4px;
+    font-size: 18px;
+    border-bottom: 1px solid #dddddd;
+    color: #1E90FF;
+  }
+
+  h3 {
+    margin: 18px 0 6px;
+    font-size: 15px;
+    color: #333333;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+
+  a {
+    color: #1E90FF;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .links {
+    margin: 18px 0 8px;
+  }
+
+  .links a {
+    display: inline-block;
+    margin-right: 16px;
+    padding: 6px 12px;
+    border: 1px solid #1E90FF;
+    color: #1E90FF;
+  }
+
+  .links a:hover {
+    background: #1E90FF;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  code {
+    background: #f2f2f2;
+    padding: 1px 4px;
+    font-family: Consolas, monospace;
+  }
+
+  ul {
+    margin: 6px 0 10px;
+    padding-left: 22px;
+  }
+
+  li {
+    margin: 4px 0;
+  }
+
+  .small {
+    color: #666666;
+    font-size: 13px;
+  }
+
+  .lang {
+    display: none;
+  }
+
+  .lang.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <h1>LumaPlay</h1>
+    <div class="lang-switch">
+      <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+
+  <!-- 中文 -->
+  <div id="lang-zh" class="lang active">
+    <p class="desc">轻量 Windows 桌面视频播放器，无标题栏，始终置顶，蓝色主题，微软雅黑字体。</p >
+
+    <div class="links">
+      <a href=" " target="_blank">下载安装包</a >
+      <a href="https://github.com/linmi2025/LumaPlay" target="_blank">GitHub 源码</a >
+    </div>
+
+    <h2>简介</h2>
+    <p>LumaPlay 是一个 Windows 桌面视频播放器。窗口去掉了系统标题栏和最小化、最大化、关闭按钮，支持始终置顶。界面使用蓝色文字和微软雅黑字体。</p >
+
+    <h2>功能</h2>
+    <ul>
+      <li>无边框窗口，始终显示在最前</li>
+      <li>自定义关闭按钮，点击直接退出</li>
+      <li>播放 / 暂停、进度拖动、音量调节</li>
+      <li>按住窗口顶部空白处拖动窗口</li>
+      <li>已打包运行环境，用户无需安装 Python</li>
+    </ul>
+
+    <h2>支持格式</h2>
+    <p>界面可选格式：MP4、AVI、MKV、MOV、WMV、FLV、WEBM。</p >
+    <p>推荐使用 MP4（H.264 + AAC），兼容性最好。其他格式能否播放取决于视频内部编码和 Windows 系统解码器；如果黑屏、无声或打不开，建议先转成 MP4。</p >
+
+    <h2>安装</h2>
+    <p>到 <a href="https://github.com/linmi2025/LumaPlay/releases" target="_blank">Releases</a > 下载 <code>LumaPlay-Setup.exe</code>，双击安装即可。</p >
+
+    <p class="small">
+      本软件仅供个人学习、测试及非商业用途使用。程序未做商业代码签名，Windows 可能提示“未知发布者”，点“更多信息”→“仍要运行”即可。若杀毒软件误报，请添加信任。
+    </p >
+  </div>
+
+  <!-- English -->
+  <div id="lang-en" class="lang">
+    <p class="desc">Lightweight Windows desktop video player. Frameless window, always on top, blue theme, Microsoft YaHei font.</p >
+
+    <div class="links">
+      <a href="https://github.com/linmi2025/LumaPlay/releases" target="_blank">Download</a >
+      <a href="https://github.com/linmi2025/LumaPlay" target="_blank">Source Code</a >
+    </div>
+
+    <h2>Overview</h2>
+    <p>LumaPlay is a Windows desktop video player. It has no system title bar and no minimize, maximize, or close buttons, and it can stay on top of other windows. The interface uses blue text and the Microsoft YaHei font.</p >
+
+    <h2>Features</h2>
+    <ul>
+      <li>Frameless window, always on top</li>
+      <li>Custom close button</li>
+      <li>Play / pause, seek bar, volume control</li>
+      <li>Drag the top blank area to move the window</li>
+      <li>Standalone build, no separate Python installation required</li>
+    </ul>
+
+    <h2>Supported formats</h2>
+    <p>Selectable formats: MP4, AVI, MKV, MOV, WMV, FLV, WEBM.</p >
+    <p>MP4 (H.264 + AAC) is recommended for best compatibility. Actual playback depends on the internal video codec and Windows system decoders. If a video shows a black screen, has no sound, or fails to open, convert it to MP4 first.</p >
+
+    <h2>Install</h2>
+    <p>Download <code>LumaPlay-Setup.exe</code> from the <a href="https://github.com/linmi2025/LumaPlay/releases" target="_blank">Releases page</a > and run the installer.</p >
+
+    <p class="small">
+      For personal, educational, and non-commercial use only. The installer is not code-signed, so Windows may show "Unknown publisher". Click "More info" -> "Run anyway". If antivirus flags it, add it to trusted items.
+    </p >
+  </div>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('lang-zh').classList.toggle('active', lang === 'zh');
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  }
+
+  // 默认按浏览器语言，中文优先
+  if ((navigator.language || '').toLowerCase().indexOf('zh') !== 0) {
+    setLang('en');
+  }
+</script>
+
+</body>
+</html>
